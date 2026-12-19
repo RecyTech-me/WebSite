@@ -80,7 +80,7 @@ async function refresh() {
     if (!rail.children.length) byId('sync').innerHTML = '<a class="link" href="https://shop.recytech.me/">Consulter la boutique ↗</a>';
     sizeControls();
   } catch {
-    // La sélection datée reste disponible hors ligne.
+    // Keep the dated selection available when the API is unreachable.
   }
 }
 refresh();

@@ -67,7 +67,7 @@ window.addEventListener("load", () => {
     overlay.classList.add("hidden");
     document.body.classList.remove("loading");
 
-    console.log("%c[Loader] Page chargée sans erreurs!", "color: green; font-weight: bold;");
+    console.log("%c[Loader] Page loaded without errors!", "color: green; font-weight: bold;");
 });
 
 window.addEventListener("error", (event) => {
@@ -85,15 +85,15 @@ window.addEventListener("error", (event) => {
 
     const { message, filename, lineno, colno, error } = event;
     const errorMsg = `
-Stats pour les nerds:
+Error details:
 Message: ${message}
-Erreur: ${error}
+Error: ${error}
 Source: ${filename}
-Ligne: ${lineno}
-Colonne: ${colno}
+Line: ${lineno}
+Column: ${colno}
     `;
 
-    console.error("%c[Loader] Une erreur est survenue ! Reload de la page.", "color: red; font-weight: bold;");
+    console.error("%c[Loader] An error occurred. Reloading the page.", "color: red; font-weight: bold;");
     console.error(errorMsg);
 
     event.preventDefault();

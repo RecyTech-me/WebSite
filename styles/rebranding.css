@@ -89,7 +89,7 @@ h2{font-size:clamp(46px,4.25vw,66px);letter-spacing:-.051em;line-height:1.03}
 .note:empty{display:none}
 .two h2{text-wrap:balance}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding-block:clamp(80px,7.5vw,140px)}
-#association{background:#eef2e6}
+#about{background:#eef2e6}
 .workbench{display:block;aspect-ratio:1.23;width:100%;height:auto;object-fit:cover;border-radius:26px}
 .label{font-size:14px;line-height:1.3;font-weight:740;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px;color:var(--green)}
 .two p{margin-top:1.05em}
@@ -122,7 +122,7 @@ details a{text-decoration:underline}
  .members p{margin-top:4px}
  .avatar{margin:0;width:clamp(64px,18vw,84px);flex:none;font-size:29px}
 }
-#don{background:var(--ink);color:var(--paper)}
+#contact{background:var(--ink);color:var(--paper)}
 .contact{display:flex;justify-content:space-between;align-items:center;gap:48px;padding-block:clamp(52px,5.5vw,90px)}
 .contact h2{font-size:clamp(36px,3.35vw,52px);max-width:19em;letter-spacing:-.046em;line-height:1.09;text-wrap:balance}
 .contact h2 span{color:var(--lemon)}
@@ -221,9 +221,9 @@ footer{background:var(--pale)}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important}
 }
-#association .two{padding-bottom:clamp(42px,5vw,80px)}
-#association h3{font-size:clamp(23px,2vw,30px);line-height:1.12;letter-spacing:-.035em;margin-top:1em}
-#association h3+p,.partner p{margin-top:.55em}
+#about .two{padding-bottom:clamp(42px,5vw,80px)}
+#about h3{font-size:clamp(23px,2vw,30px);line-height:1.12;letter-spacing:-.035em;margin-top:1em}
+#about h3+p,.partner p{margin-top:.55em}
 .results{border-top:1px solid var(--line);padding-block:clamp(36px,4vw,65px)}
 .totals{display:flex;justify-content:space-between;list-style:none;padding:0;margin:0;gap:16px}
 .totals li{display:flex;align-items:center;gap:.6em;font-size:clamp(18px,1.7vw,26px);letter-spacing:-.03em;font-weight:650}
