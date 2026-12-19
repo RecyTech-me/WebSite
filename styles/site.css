@@ -1036,3 +1036,22 @@ summary {
 .deal[hidden] {
   display: none;
 }
+
+.members li > a {
+  display: block;
+  height: 100%;
+  border-radius: 12px;
+}
+.members a:hover h3 {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .members li > a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+}

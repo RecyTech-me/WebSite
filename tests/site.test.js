@@ -109,6 +109,29 @@ for (const width of [390, 1440]) {
         assert.equal(await page.locator("nav").isVisible(), false);
       }
       assert.equal(await page.locator("#team li").count(), 5);
+      const teamLinks = await page
+        .locator("#team .members a")
+        .evaluateAll((links) =>
+          links.map((link) => ({
+            href: link.href,
+            target: link.target,
+            rel: link.rel,
+          })),
+        );
+      assert.deepEqual(
+        teamLinks.map((link) => link.href),
+        [
+          "https://rmbi.ch/aster",
+          "https://linkedin.com/in/julien-de-montmollin",
+          "https://douxx.tech/",
+          "https://github.com/Vital-Vuillaume",
+        ],
+      );
+      assert.ok(
+        teamLinks.every(
+          (link) => link.target === "_blank" && link.rel.includes("noopener"),
+        ),
+      );
       await page.locator(".workbench").scrollIntoViewIfNeeded();
       await page.waitForFunction(() =>
         Array.from(document.images).every(
