@@ -7,7 +7,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: website-production
@@ -42,25 +42,6 @@ jobs:
           }
           console.log('FTPS endpoint verified; certificate verification remains mandatory');
         })().catch(() => { console.error('FTPS endpoint verification failed'); process.exitCode = 1; });
-        JS
-
-    - name: Remove obsolete legacy branch name
-      env:
-        GH_TOKEN: ${{ github.token }}
-        REPOSITORY: ${{ github.repository }}
-      run: |
-        node <<'JS'
-        const base = 'https://api.github.com/repos/' + process.env.REPOSITORY;
-        const headers = {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json'};
-        (async () => {
-          const legacy = await fetch(base + '/git/ref/heads/legacy-site', {headers});
-          if (!legacy.ok || (await legacy.json()).object.sha !== '7aeeecbb13913bbdc96e94e6dae4140b05a20e83') throw Error('Legacy website branch is not preserved');
-          const old = await fetch(base + '/git/ref/heads/ancienne-version', {headers});
-          if (old.status === 404) return;
-          if (!old.ok || (await old.json()).object.sha !== '7aeeecbb13913bbdc96e94e6dae4140b05a20e83') throw Error('Old branch changed');
-          const result = await fetch(base + '/git/refs/heads/ancienne-version', {headers, method:'DELETE'});
-          if (result.status !== 204) throw Error('Branch removal failed: ' + result.status);
-        })().catch(error => {console.error(error.message); process.exitCode = 1});
         JS
 
     - name: FTP Deployment
