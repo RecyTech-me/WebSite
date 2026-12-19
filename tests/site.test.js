@@ -121,7 +121,7 @@ for (const width of [390, 1440]) {
       assert.deepEqual(
         teamLinks.map((link) => link.href),
         [
-          "https://rmbi.ch/aster",
+          "https://www.instagram.com/achilleroussela/",
           "https://linkedin.com/in/julien-de-montmollin",
           "https://douxx.tech/",
           "https://github.com/Vital-Vuillaume",
