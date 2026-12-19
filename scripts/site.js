@@ -56,65 +56,140 @@ function sizeControls() {
     btn.style.display = rail.scrollWidth > rail.clientWidth + 1 ? "" : "none";
 }
 new ResizeObserver(sizeControls).observe(rail);
+const shopUrl = "https://shop.recytech.me";
 const money = new Intl.NumberFormat("fr-CH", { maximumFractionDigits: 2 });
-async function refresh() {
+const fallbackImage = "/images/brand/logo-paper.svg";
+const productTemplate = byId("product-card");
+const status = byId("sync");
+const deal = byId("deal");
+
+function safeShopUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
   try {
-    const response = await fetch("https://shop.recytech.me/api/products", {
-      signal: AbortSignal.timeout(5500),
-    });
-    if (!response.ok) throw Error();
-    const data = await response.json();
+    const url = new URL(value, shopUrl + "/");
     if (
-      !Array.isArray(data) ||
-      data.some((p) => !p.slug || !p.status || !p.stock_status)
+      url.origin !== shopUrl ||
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password
     )
-      throw Error();
-    const available = data.filter(
-      (p) =>
-        p.status === "publish" &&
-        p.stock_status === "instock" &&
-        Number(p.price) > 0,
-    );
-    let pc;
-    for (const card of Array.from(rail.children)) {
-      const current = available.find((p) => p.slug === card.dataset.slug);
-      if (!current) {
-        card.remove();
-        continue;
-      }
-      const multi =
-        Number(current.price_range?.max_price) > Number(current.price);
-      card.querySelector(".price").textContent =
-        (multi ? "Dès " : "") + money.format(current.price) + " CHF";
-      if (
-        card.dataset.slug.startsWith("dell-latitude") ||
-        card.dataset.slug.startsWith("dell-optiplex")
-      ) {
-        if (!pc || Number(current.price) < pc.price)
-          pc = { url: card.href, price: Number(current.price) };
-      }
-    }
-    if (pc) {
-      byId("deal").href = pc.url;
-      const formatted = money.format(pc.price);
-      const priceText = byId("deal").querySelector("b");
-      priceText.textContent = formatted;
-      if (formatted.length >= 3)
-        priceText.style.fontSize = 6.1 / formatted.length + "em";
-      byId("deal").setAttribute(
-        "aria-label",
-        "Voir le PC dès " + money.format(pc.price) + " CHF",
-      );
-    } else {
-      byId("deal").remove();
-    }
-    byId("sync").textContent = "";
-    if (!rail.children.length)
-      byId("sync").innerHTML =
-        '<a class="link" href="https://shop.recytech.me/">Consulter la boutique ↗</a>';
-    sizeControls();
+      return null;
+    return url.href;
   } catch {
-    // Keep the dated selection available when the API is unreachable.
+    return null;
   }
 }
-refresh();
+
+function normalizeProduct(product) {
+  if (
+    !product ||
+    typeof product !== "object" ||
+    product.status !== "publish" ||
+    product.stock_status !== "instock"
+  )
+    return null;
+  const price = Number(product.price);
+  const url = safeShopUrl(product.permalink);
+  if (
+    !url ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof product.name !== "string" ||
+    !product.name.trim()
+  )
+    return null;
+  const categories = Array.isArray(product.categories)
+    ? product.categories
+        .map((category) => category?.name)
+        .filter((name) => typeof name === "string")
+    : [];
+  const images = Array.isArray(product.images) ? product.images : [];
+  return {
+    name: product.name.trim(),
+    price,
+    url,
+    category: categories[0] || "Matériel",
+    isComputer: categories.some((name) =>
+      /ordinateur|laptop|portable/i.test(name),
+    ),
+    startingPrice: Number(product.price_range?.max_price) > price,
+    image:
+      images.map((image) => safeShopUrl(image?.src)).find(Boolean) ||
+      fallbackImage,
+  };
+}
+
+function createProductCard(product) {
+  const card = productTemplate.content.firstElementChild.cloneNode(true);
+  card.href = product.url;
+  card.querySelector(".category").textContent = product.category;
+  card.querySelector("h3").textContent = product.name;
+  card.querySelector(".price").textContent =
+    (product.startingPrice ? "Dès " : "") +
+    money.format(product.price) +
+    " CHF";
+  const image = card.querySelector("img");
+  image.src = product.image;
+  image.addEventListener(
+    "error",
+    () => {
+      image.src = fallbackImage;
+    },
+    { once: true },
+  );
+  return card;
+}
+
+function showShopLink(message) {
+  const link = document.createElement("a");
+  link.className = "link";
+  link.href = shopUrl + "/";
+  link.textContent = "Voir les produits dans la boutique ↗";
+  status.replaceChildren(document.createTextNode(message + " "), link);
+}
+
+function updateDeal(products) {
+  const cheapest = products
+    .filter((product) => product.isComputer)
+    .reduce(
+      (current, product) =>
+        !current || product.price < current.price ? product : current,
+      null,
+    );
+  deal.hidden = !cheapest;
+  if (!cheapest) return;
+  deal.href = cheapest.url;
+  const formatted = money.format(cheapest.price);
+  const price = deal.querySelector("b");
+  price.textContent = formatted;
+  price.style.fontSize =
+    formatted.length >= 3 ? 6.1 / formatted.length + "em" : "";
+  deal.setAttribute("aria-label", "Voir le PC dès " + formatted + " CHF");
+}
+
+async function loadProducts() {
+  try {
+    const response = await fetch(shopUrl + "/api/products", {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok)
+      throw new Error("Product API returned " + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data))
+      throw new Error("Unexpected product API response");
+    const products = data.map(normalizeProduct).filter(Boolean);
+    rail.replaceChildren(...products.map(createProductCard));
+    updateDeal(products);
+    if (products.length) status.replaceChildren();
+    else showShopLink("Aucun produit disponible pour le moment.");
+  } catch {
+    rail.replaceChildren();
+    deal.hidden = true;
+    showShopLink("Le catalogue ne peut pas être chargé pour le moment.");
+  } finally {
+    rail.setAttribute("aria-busy", "false");
+    sizeControls();
+  }
+}
+sizeControls();
+loadProducts();

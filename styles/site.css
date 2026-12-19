@@ -1032,3 +1032,7 @@ summary {
   width: 0;
   height: 0;
 }
+
+.deal[hidden] {
+  display: none;
+}

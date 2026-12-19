@@ -24,7 +24,7 @@ Open http://localhost:8000. The site uses plain HTML, CSS and JavaScript, with n
 
 Code identifiers, comments and documentation use English. Visitor-facing content uses French. Workshop and hero illustrations are generated images. Product photos and team portraits are existing RecyTech assets.
 
-Product prices and stock are refreshed from the public shop API. If the API is unavailable, the dated product selection remains visible. The sales figures and team details are maintained in `index.html`.
+Product cards are generated from the public shop API, including names, images, categories, prices and links. Only published, in-stock products with a valid price and shop URL are displayed. If the API is unavailable or the catalog is empty, visitors see a direct link to the shop. The sales figures and team details are maintained in `index.html`.
 
 ## Checks
 

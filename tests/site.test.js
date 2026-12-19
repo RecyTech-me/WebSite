@@ -65,7 +65,11 @@ for (const width of [390, 1440]) {
           contentType: "application/json",
           body: JSON.stringify([
             {
-              slug: "dell-latitude-e5550",
+              slug: "new-laptop",
+              name: "Nouveau portable",
+              permalink: "https://shop.recytech.me/products/new-laptop",
+              categories: [{ name: "Ordinateur portable" }],
+              images: [],
               status: "publish",
               stock_status: "instock",
               price: "20",
@@ -80,6 +84,14 @@ for (const width of [390, 1440]) {
         "Des PC de pro\nà petits prix",
       );
       assert.equal(await page.locator("#products .card").count(), 1);
+      assert.equal(
+        await page.locator("#products h3").innerText(),
+        "Nouveau portable",
+      );
+      assert.equal(
+        await page.locator("#products .card").getAttribute("href"),
+        "https://shop.recytech.me/products/new-laptop",
+      );
       assert.equal(await page.locator("#deal b").innerText(), "20");
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -109,3 +121,70 @@ for (const width of [390, 1440]) {
     }
   });
 }
+
+for (const scenario of ["empty", "unavailable", "invalid"]) {
+  test(`catalog handles ${scenario} responses without stale products`, async () => {
+    const page = await browser.newPage();
+    try {
+      await page.route("https://shop.recytech.me/api/products", (route) =>
+        route.fulfill({
+          status: scenario === "unavailable" ? 503 : 200,
+          contentType: "application/json",
+          body: JSON.stringify(scenario === "invalid" ? { error: true } : []),
+        }),
+      );
+      await page.goto(baseUrl, { waitUntil: "networkidle" });
+      assert.equal(
+        await page.locator("#products").getAttribute("aria-busy"),
+        "false",
+      );
+      assert.equal(await page.locator("#products .card").count(), 0);
+      assert.equal(await page.locator("#deal").isVisible(), false);
+      assert.equal(
+        await page.locator("#sync a").getAttribute("href"),
+        "https://shop.recytech.me/",
+      );
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+test("catalog filters unavailable products and treats API text as text", async () => {
+  const page = await browser.newPage();
+  try {
+    const product = {
+      name: '<img src=x onerror="window.untrusted=true">',
+      price: "30",
+      status: "publish",
+      stock_status: "instock",
+      permalink: "https://shop.recytech.me/products/new-monitor",
+      images: [{ src: "javascript:alert(1)" }],
+      categories: [{ name: "Écran" }],
+    };
+    await page.route("https://shop.recytech.me/api/products", (route) =>
+      route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify([
+          product,
+          { ...product, stock_status: "outofstock" },
+          { ...product, status: "draft" },
+          { ...product, permalink: "https://untrusted.example/product" },
+          { ...product, price: "bad" },
+        ]),
+      }),
+    );
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
+    assert.equal(await page.locator("#products .card").count(), 1);
+    assert.equal(await page.locator("#products h3").innerText(), product.name);
+    assert.equal(await page.locator("#products h3 img").count(), 0);
+    assert.equal(
+      await page.locator("#products img").getAttribute("src"),
+      "/images/brand/logo-paper.svg",
+    );
+    assert.equal(await page.locator("#deal").isVisible(), false);
+    assert.equal(await page.evaluate(() => window.untrusted), undefined);
+  } finally {
+    await page.close();
+  }
+});
