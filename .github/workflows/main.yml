@@ -1,6 +1,12 @@
 name: FTP Deployment
 
 on:
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: Sauvegarder entièrement le site avant publication
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -44,12 +50,14 @@ jobs:
         JS
 
     - name: Back up the current site before replacement
+      if: github.event_name == 'workflow_dispatch' && inputs.backup
       env:
         FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: python3 .github/backup_site.py
 
     - name: Preserve encrypted site backup
+      if: github.event_name == 'workflow_dispatch' && inputs.backup
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
         name: recytech-before-deployment-${{ github.run_id }}
