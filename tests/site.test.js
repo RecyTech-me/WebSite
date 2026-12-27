@@ -122,9 +122,10 @@ for (const width of [390, 1440]) {
         teamLinks.map((link) => link.href),
         [
           "https://www.instagram.com/achilleroussela/",
-          "https://linkedin.com/in/julien-de-montmollin",
-          "https://douxx.tech/",
+          "https://www.instagram.com/jdm.julien/",
+          "https://www.isaiapla.ci/",
           "https://github.com/Vital-Vuillaume",
+          "https://www.instagram.com/augustin_st1/",
         ],
       );
       assert.ok(
