@@ -10,7 +10,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="/images/brand/logo-paper.svg" />
     <title>RecyTech — Informatique reconditionnée à Neuchâtel</title>
-    <link rel="stylesheet" href="/styles/site.css?v=f9fbdaef" />
+    <link rel="stylesheet" href="/styles/site.css?v=0a1e514a" />
   </head>
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -47,6 +47,10 @@
         <path d="M1 17V5h13v12H8m-7 0h2m11-9h5l4 5v4h-2m-5 0h-2" />
         <circle cx="5.5" cy="17.5" r="2.5" />
         <circle cx="18.5" cy="17.5" r="2.5" />
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="cal">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
       </symbol>
       <symbol viewBox="0 0 24 24" id="plus">
         <path d="M3 12h18M12 3v18" />
@@ -216,6 +220,28 @@
             >
           </p></noscript
         >
+        <aside class="rental-band" id="location" aria-labelledby="rental-title">
+          <div class="rental-copy">
+            <span class="rental-kicker"
+              ><svg class="icon" aria-hidden="true"><use href="#cal" /></svg>
+              Location courte durée</span
+            >
+            <h3 id="rental-title">
+              Besoin de matériel pour un événement ou un atelier ?
+            </h3>
+            <p>
+              En complément de la vente, nous louons des ordinateurs, écrans et
+              vidéoprojecteurs reconditionnés — préparés selon vos besoins, sur
+              devis, avec option de livraison et d’installation.
+            </p>
+          </div>
+          <a
+            class="btn stroke rental-cta"
+            href="https://shop.recytech.me/#location"
+            >Louer du matériel
+            <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </aside>
       </section>
       <section id="about">
         <div class="wrap two">
@@ -476,6 +502,21 @@
               matériel. Les options disponibles et les frais s’affichent avant
               la confirmation de commande. En cas de retrait, convenez d’un
               rendez-vous avec l’équipe.
+            </p>
+          </details>
+          <details id="rental-faq">
+            <summary>
+              Proposez-vous aussi de la location de matériel ?
+              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+            </summary>
+            <p>
+              Oui, pour des événements, cours, ateliers ou besoins ponctuels.
+              Vous choisissez vos dates, le matériel et la configuration
+              logicielle souhaitée pour obtenir une estimation, confirmée
+              ensuite sur devis avec caution remboursable.
+              <a href="https://shop.recytech.me/#location"
+                >Estimer une location dans la boutique</a
+              >.
             </p>
           </details>
           <details>

@@ -94,6 +94,14 @@ for (const width of [390, 1440]) {
       );
       assert.equal(await page.locator("#deal b").innerText(), "20");
       assert.equal(
+        await page.locator("#location .rental-cta").getAttribute("href"),
+        "https://shop.recytech.me/#location",
+      );
+      assert.equal(
+        await page.locator("#rental-faq a").getAttribute("href"),
+        "https://shop.recytech.me/#location",
+      );
+      assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth),
         width,
       );
