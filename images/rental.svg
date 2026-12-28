@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 166" fill="none">
+  <ellipse cx="109" cy="145" rx="96" ry="7" fill="#102f24" opacity=".12"/>
+  <g stroke="#102f24" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <!-- Laptop -->
+    <g transform="rotate(-6 95 92)">
+      <rect x="25" y="31" width="147" height="99" rx="9" fill="#102f24"/>
+      <rect x="31" y="38" width="135" height="83" rx="4" fill="#faf9f2"/>
+      <path d="M12 128h173v4q-3 9-16 9H28q-13 0-16-9z" fill="#fff"/>
+      <path d="M78 129h40l-4 4H82z" fill="#102f24"/>
+      <path d="M47 54l-7 7m20-7L40 74" stroke="#ced7c9"/>
+      <!-- Sprout -->
+      <path d="M90 90C66 94 58 79 56 65q31-2 34 25Z" fill="#96d27c"/>
+      <path d="M91 82q-2-29 34-32c0 19-9 34-34 32Z" fill="#0c7548"/>
+      <path d="M91 106V86q0-9 18-22M91 98Q87 87 70 76m9 30h25"/>
+    </g>
+    <!-- Desk calendar -->
+    <g transform="rotate(8 164 108)">
+      <rect x="128" y="77" width="75" height="65" rx="8" fill="#102f24"/>
+      <rect x="124" y="74" width="75" height="65" rx="8" fill="#fff"/>
+      <path d="M124 93V82a8 8 0 0 1 8-8h59a8 8 0 0 1 8 8v11Z" fill="#ffdb54"/>
+      <path d="M140 68v14m43-14v14" stroke-width="5"/>
+      <path d="m148 115 9 9 18-19" stroke="#0c7548" stroke-width="6"/>
+    </g>
+    <path d="M187 14q0 12 11 14-11 2-11 14-2-12-12-14 10-2 12-14Zm-170 0v12m-6-6h12" fill="#ffdb54" stroke-width="2.5"/>
+  </g>
+</svg>
