@@ -49,7 +49,7 @@ jobs:
         with:
           protocol: ftps
           security: strict
-          server: plesk.librahost.fr
+          server: ${{ secrets.FTP_HOSTNAME }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: "/"
